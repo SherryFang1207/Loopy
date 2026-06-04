@@ -20,12 +20,17 @@ A React Native app built with [Expo](https://expo.dev) and [Expo Router](https:/
 
 ## Project structure
 
-This project uses [file-based routing](https://docs.expo.dev/router/introduction). Screens live in the `src/app` directory:
+This project uses [file-based routing](https://docs.expo.dev/router/introduction). Code lives under `src/`:
 
-- `src/app/_layout.tsx` — the root layout that wraps every screen.
-- `src/app/index.tsx` — the home screen (the first screen you see).
+- `src/app/` — **screens only**; each file is a route (e.g. `index.tsx` → `/`, `profile.tsx` → `/profile`).
+- `src/components/` — reusable UI (Button, Card…).
+- `src/constants/` — fixed values (colors, spacing).
+- `src/hooks/` — custom React hooks.
+- `src/utils/` — plain helper functions.
+- `src/lib/` — API / storage calls.
+- `src/types/` — shared TypeScript types.
 
-Add a new screen by creating a new file in `src/app`. For example, `src/app/about.tsx` becomes the `/about` route.
+📐 Full folder rules and design notes: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
 ## Learn more
 

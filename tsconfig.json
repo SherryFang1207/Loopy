@@ -1,19 +1,25 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true,
+    // ----- Beginner-friendly settings (write plain JS, add TS later) -----
+    // strict: false  -> TypeScript won't nag you for missing types.
+    "strict": false,
+    // allowJs: true  -> you can write .js / .jsx files too, not just .ts / .tsx.
+    "allowJs": true,
+    // checkJs: false -> don't type-check .js files at all (they're "just JS").
+    "checkJs": false,
+    // When you're ready for more safety, flip "strict" back to true.
+    // ---------------------------------------------------------------------
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@/assets/*": [
-        "./assets/*"
-      ]
+      "@/*": ["./src/*"],
+      "@/assets/*": ["./assets/*"]
     }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    "**/*.js",
+    "**/*.jsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ]
