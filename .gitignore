@@ -38,6 +38,10 @@ yarn-error.*
 
 example
 
+# Reference examples (kept out of practice history; local + runnable only)
+src/examples/
+src/app/example-*.tsx
+
 # generated native folders
 /ios
 /android

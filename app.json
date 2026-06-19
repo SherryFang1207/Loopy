@@ -34,6 +34,13 @@
             "imageWidth": 76
           }
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Looply needs access to your photos so you can add them to the list.",
+          "cameraPermission": "Looply needs camera access so you can take a photo to add."
+        }
       ]
     ],
     "experiments": {
