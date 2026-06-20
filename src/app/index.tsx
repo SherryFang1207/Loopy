@@ -7,14 +7,14 @@
 //   - hooks/       -> useCounter()
 //   - utils/       -> formatDate()
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
-import Button from '@/components/Button';
-import Card from '@/components/Card';
-import { colors } from '@/constants/colors';
-import { fontSize, spacing } from '@/constants/theme';
-import { useCounter } from '@/hooks/useCounter';
-import { formatDate } from '@/utils/formatDate';
+import Button from "@/components/Button";
+import Card from "@/components/Card";
+import { colors } from "@/constants/colors";
+import { fontSize, spacing } from "@/constants/theme";
+import { useCounter } from "@/hooks/useCounter";
+import { formatDate } from "@/utils/formatDate";
 
 export default function HomeScreen() {
   // Logic lives in the hook; the screen just uses what it returns.
@@ -39,14 +39,14 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: spacing.md,
     gap: spacing.md,
   },
   title: {
     fontSize: fontSize.xl,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: colors.text,
   },
   subtitle: {
@@ -57,11 +57,11 @@ const styles = StyleSheet.create({
     fontSize: fontSize.md,
     color: colors.text,
     marginBottom: spacing.md,
-    textAlign: 'center',
+    textAlign: "center",
   },
   row: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: spacing.sm,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
 });

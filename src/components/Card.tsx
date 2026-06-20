@@ -9,10 +9,10 @@
 //     <Text>Anything in here sits inside the card</Text>
 //   </Card>
 
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from "react-native";
 
-import { colors } from '@/constants/colors';
-import { radius, spacing } from '@/constants/theme';
+import { colors } from "@/constants/colors";
+import { radius, spacing } from "@/constants/theme";
 
 export default function Card({ children }) {
   return <View style={styles.card}>{children}</View>;
