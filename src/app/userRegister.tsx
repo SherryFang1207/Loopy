@@ -5,6 +5,7 @@ import {
   TextInput,
   View,
   Pressable,
+  FlatList,
 } from "react-native";
 import { React, useState } from "react";
 import { fontSize, radius, spacing } from "../constants/theme";
@@ -20,6 +21,35 @@ const UserRegister = () => {
     name: "sample",
   });
   const [list, setList] = useState<FormItem[]>([]);
+
+  const validateFormInput = () => {
+    const e: FormErrors = {};
+    if (!name.trim()) {
+      e.name = "Name is required";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      e.email = "Invalid email format";
+    }
+    return e;
+  };
+
+  const handleSubmit = () => {
+    const e = validateFormInput();
+    if (Object.keys(e).length > 0) {
+      setErrors(e);
+      return;
+    }
+    const newItem = {
+      id: Date.now().toString(),
+      name: name.trim(),
+      email: email.trim(),
+    };
+    setList((prev) => [newItem, ...prev]);
+    // reset form fields
+    setName("");
+    setEmail("");
+    setErrors({});
+  };
   return (
     <KeyboardAvoidingView style={styles.container}>
       <Text style={styles.formTitle}>User Registration</Text>
@@ -43,9 +73,29 @@ const UserRegister = () => {
         />
         {errors.email && <Text style={styles.error}>{errors.email}</Text>}
       </View>
-      <Pressable style={styles.button}>
+      <Pressable
+        style={({ pressed }) => [
+          styles.button,
+          pressed && styles.buttonPressed,
+        ]}
+        onPress={handleSubmit}
+      >
         <Text style={styles.buttonText}>Register</Text>
       </Pressable>
+      <FlatList
+        style={styles.list}
+        data={list}
+        keyExtractor={(item) => item.id}
+        ListEmptyComponent={
+          <Text style={styles.emptyListMessage}>No users registered yet</Text>
+        }
+        renderItem={({ item }) => (
+          <View style={styles.listItem}>
+            <Text style={styles.listItemName}>{item.name}</Text>
+            <Text style={styles.listItemEmail}>{item.email}</Text>
+          </View>
+        )}
+      />
     </KeyboardAvoidingView>
   );
 };
@@ -102,5 +152,30 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontSize: fontSize.md,
     fontWeight: "bold",
+  },
+  buttonPressed: {
+    backgroundColor: colors.darkGrey,
+  },
+  list: {
+    width: "100%",
+    paddingHorizontal: spacing.lg,
+  },
+  emptyListMessage: {
+    fontSize: fontSize.md,
+    fontWeight: "bold",
+    marginBottom: spacing.lg,
+    paddingHorizontal: spacing.lg,
+  },
+  listItem: {
+    padding: spacing.lg,
+  },
+  listItemName: {
+    fontSize: fontSize.sm,
+    fontWeight: "bold",
+    marginBottom: spacing.sm,
+  },
+  listItemEmail: {
+    fontSize: fontSize.sm,
+    color: colors.textMuted,
   },
 });
