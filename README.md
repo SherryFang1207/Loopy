@@ -1,6 +1,19 @@
 # Looply
 
-A React Native app built with [Expo](https://expo.dev) and [Expo Router](https://docs.expo.dev/router/introduction).
+A **second-hand marketplace for CMU students** — list what you no longer need,
+find what the next cohort does, and keep usable things in the loop instead of
+the landfill. Built with React Native, [Expo](https://expo.dev), and
+[Expo Router](https://docs.expo.dev/router/introduction) in TypeScript.
+
+## What I built
+
+- File-based routing with a strict separation: `src/app/` holds screens only,
+  reusable UI lives in `src/components/`, and API/storage calls are isolated
+  in `src/lib/` so screens stay declarative.
+- A documented architecture (`docs/ARCHITECTURE.md`) with folder rules I set
+  up front, so the codebase stays navigable as features grow.
+- Design tokens (colors, spacing) centralized in `src/constants/` for a
+  consistent look across screens.
 
 ## Get started
 
